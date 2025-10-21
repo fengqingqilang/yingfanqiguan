@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏青的练习页面</title>
+</head>
+<body>
+
+<div>你好，世界！</div> 
+<div>Welcom to the AI world!</div>
+<script>
+
+    let 我爱中华="我爱中华";
+    document.write(我爱中华);
+    
+    var str = 'We\'ll never give up.'; 
+    document.write(str); 
+
+    let number=158964
+    document.write(number)
+   
+</script>
+
+<h1>薪酬明细录入</h1>
+
+<table id="editableTable" contenteditable="true">
+    <tr><th>列1</th><th>列2</th><th>列3</th></tr>
+    <tr><td>内容1</td><td>内容2</td><td>内容3</td></tr>
+
+</table>
+<style>
+    #editableTable {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+    }
+    #editableTable td, #editableTable th {
+        border: 1px solid #ddd;
+        padding: 8px;
+        min-width: 120px;
+    }
+    #editableTable tr:nth-child(even){background-color: #f2f2f2;}
+    .toolbar { margin: 15px 0; }
+    button { padding: 8px 15px; margin-right: 10px; }
+</style>
+<script>
+    let clipboardContent = '';
+    
+    function copyTable() {
+        const selection = window.getSelection();
+        clipboardContent = selection.toString();
+        document.execCommand('copy');
+    }
+
+    function pasteTable() {
+        const range = document.createRange();
+        const selection = window.getSelection();
+        range.selectNodeContents(document.getElementById('editableTable'));
+        selection.removeAllRanges();
+        selection.addRange(range);
+        document.execCommand('insertText', false, clipboardContent);
+    }
+</script>
+
+
+<script>
+
+
+
+</script>
+    
+
+</body>
+</html>
